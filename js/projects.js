@@ -104,35 +104,42 @@ const projectsData = [
   },
   {
     id: "yalla-5roga",
-    image: "assets/projects/yalla_5roga_mock.webp",
+    image: "assets/projects/yalla-5roga-meetup.webp",
+    imageAlt: "Yalla 5roga Home, a Smart Meetup search across Cairo and a confirmed café outing",
+    demo: {
+      landscape: "assets/projects/yalla-5roga-landscape.mp4",
+      vertical: "assets/projects/yalla-5roga-vertical.mp4",
+      portraitPoster: "assets/projects/yalla-5roga-portrait.webp",
+      duration: "1:09"
+    },
     title: "Yalla 5roga — Social Outing Planner",
     category: "fullstack",
     company: "Independent Project",
     duration: "Ongoing",
-    badge: "Currently in Development",
+    badge: "In Development",
     badgeType: "warning",
-    summary: "An end-to-end social outing platform independently developed to make group plans effortless. Replaces chaotic chat threads with structured group management, outing planning, multi-place voting, real-time chat, shareable invitations, and interactive maps.",
-    technologies: ["Flutter", "Dart", "Node.js", "TypeScript", "Express", "Prisma", "PostgreSQL", "Firebase", "Socket.IO", "MapLibre GL", "REST APIs"],
+    summary: "Where should four friends meet if they live across Cairo? I built Yalla 5roga to help groups compare places, vote on a venue and coordinate the outing in one shared chat.",
+    overview: "I designed and built the Flutter app and its Node.js backend. Smart Meetup ranks venues using the starting points people agree to share. The group can prioritize shorter distances or a fairer split, then each person can check their own travel options before committing.",
+    technologies: ["Flutter", "TypeScript", "PostGIS", "MapLibre GL", "Valhalla", "Dart", "Provider", "Node.js", "Express", "Prisma", "PostgreSQL", "SQLite", "Firebase", "Socket.IO", "Cloudflare R2"],
     metrics: [
-      { label: "Role", value: "Solo Developer" },
-      { label: "Mobile Stack", value: "Flutter & Dart" },
-      { label: "Backend Stack", value: "Node & Express" },
-      { label: "Real-time & Maps", value: "Socket.IO & MapLibre" }
+      { label: "Role", value: "Solo developer" },
+      { label: "Languages", value: "Arabic & English" },
+      { label: "Venue ranking", value: "PostGIS" },
+      { label: "Offline catalog", value: "SQLite" }
     ],
     highlights: [
-      "Independently designed and developed the entire application from mobile client UI to backend APIs and database schemas.",
-      "Engineered comprehensive group management and outing planning modules, enabling friends to create outings, organize schedules, and track RSVPs.",
-      "Implemented interactive multi-place voting workflows to propose venues and democratically decide outing destinations.",
-      "Integrated interactive maps using MapLibre GL for venue discovery, location visualization, and outing navigation.",
-      "Developed low-latency real-time group chat powered by Socket.IO for seamless messaging within outings.",
-      "Created invitation link sharing and integrated Firebase Cloud Messaging for timely push notifications and easy onboarding.",
-      "Architected a scalable backend using Node.js, TypeScript, Express, and Prisma ORM backed by PostgreSQL."
+      "Built Smart Meetup for existing groups and one-off plans. It compares average distance, the longest trip and the spread between participants, with budget and rating preferences.",
+      "Separated venue ranking from personal routing. Opening a result requests travel estimates for that viewer and marks the fastest available option.",
+      "Designed a searchable SQLite place catalog with incremental updates and cached map regions for browsing offline.",
+      "Connected invitations, venue voting, RSVPs, check-ins and outing chat. Queued messages can be sent after reconnecting.",
+      "Redesigned sign-in and onboarding, added saved starting locations and built bilingual layouts with right-to-left navigation and light and dark themes."
     ],
     architectureDetails: {
-      frontend: "Flutter (Dart) mobile app with clean modular UI, Provider state management, and MapLibre GL map integration",
-      backend: "Node.js & TypeScript with Express REST endpoints, Prisma ORM, and Socket.IO for real-time WebSocket communication",
-      database: "PostgreSQL relational database with Prisma schema migrations and relational modeling",
-      realtime: "Socket.IO bidirectional event handling for live chat and voting updates, paired with Firebase Cloud Messaging (FCM)"
+      frontend: "Flutter and Provider organize the app by feature. MapLibre renders venue markers and shared search areas.",
+      backend: "Express and TypeScript serve the REST API. A private Valhalla service estimates travel on OpenStreetMap roads.",
+      database: "Prisma manages the PostgreSQL schema on Neon. PostGIS narrows venue searches by geography, while SQLite stores the mobile catalog.",
+      security: "Firebase Authentication identifies users. Group membership and location permissions govern access to planning data.",
+      realtime: "Socket.IO updates chat and votes. Firebase Cloud Messaging delivers invitation and outing notifications."
     },
     github: "https://github.com/MohamedMSalah/yalla5roga",
     live: null
@@ -204,12 +211,15 @@ function initProjects() {
       `).join("");
 
       const coverHtml = project.image
-        ? `<img class="project-cover" src="${LAZY_PLACEHOLDER}" data-src="${project.image}" alt="${project.title} preview" width="1200" height="750" decoding="async">`
+        ? `<img class="project-cover" src="${LAZY_PLACEHOLDER}" data-src="${project.image}" alt="${project.imageAlt || project.title + ' preview'}" width="1200" height="${project.demo ? 675 : 750}" decoding="async">`
         : `<div class="project-banner-decor"></div>`;
 
       card.innerHTML = `
-        <div class="project-banner">
+        <div class="project-banner${project.demo ? ' project-demo-banner' : ''}">
           ${coverHtml}
+          ${project.demo ? `<button type="button" class="project-demo-trigger" data-id="${project.id}" aria-label="Watch ${project.title} demo, ${project.demo.duration}" aria-haspopup="dialog">
+            <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1L14 8 3 15Z"/></svg>Watch demo <small>${project.demo.duration}</small></span>
+          </button>` : ""}
         </div>
         <div class="project-body">
           <div class="project-header-meta">
@@ -250,10 +260,10 @@ function initProjects() {
     observeLazyPictures(container);
 
     // Reattach modal click handlers
-    document.querySelectorAll(".view-details-btn").forEach(btn => {
+    container.querySelectorAll(".view-details-btn, .project-demo-trigger").forEach(btn => {
       btn.addEventListener("click", () => {
         const id = btn.getAttribute("data-id");
-        openProjectModal(id);
+        openProjectModal(id, btn);
       });
     });
   }
@@ -273,7 +283,9 @@ function initProjects() {
 }
 
 // Modal open logic
-function openProjectModal(projectId) {
+let projectOpener;
+
+function openProjectModal(projectId, opener) {
   const project = projectsData.find(p => p.id === projectId);
   if (!project) return;
 
@@ -296,7 +308,15 @@ function openProjectModal(projectId) {
     <span class="tech-tag">${t}</span>
   `).join("");
 
-  const coverHtml = project.image
+  const portrait = project.demo && window.matchMedia("(max-width: 600px) and (orientation: portrait)").matches;
+  const coverHtml = project.demo
+    ? `<figure class="project-film">
+        <video controls playsinline preload="none" class="${portrait ? 'portrait-film' : ''}"
+          aria-label="${project.title} animated demo" poster="${portrait ? project.demo.portraitPoster : project.image}"
+          src="${portrait ? project.demo.vertical : project.demo.landscape}"></video>
+        <figcaption>Animated demo with fictional data · ${project.demo.duration} · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></figcaption>
+      </figure>`
+    : project.image
     ? `<img class="project-modal-cover" src="${project.image}" alt="${project.title} preview" width="1200" height="750" decoding="async">`
     : "";
 
@@ -309,7 +329,7 @@ function openProjectModal(projectId) {
 
     <div>
       <h4 style="margin-bottom: 0.5rem; font-size: 1.0625rem;">Executive Overview</h4>
-      <p style="color: var(--text-secondary); line-height: 1.7;">${project.summary}</p>
+      <p style="color: var(--text-secondary); line-height: 1.7;">${project.overview || project.summary}</p>
     </div>
 
     <div style="background: var(--bg-subtle); padding: 1.25rem; border-radius: var(--radius-lg); border: 1px solid var(--border-subtle);">
@@ -376,7 +396,16 @@ function openProjectModal(projectId) {
     </div>
   `;
 
+  projectOpener = opener;
+  modalOverlay.querySelector(".modal-card").scrollTop = 0;
   modalOverlay.classList.add("active");
+  const video = modalBody.querySelector("video");
+  (video || document.getElementById("modalCloseBtn")).focus({ preventScroll: true });
+  if (video && opener?.classList.contains("project-demo-trigger")) {
+    video.play().catch(() => {
+      // Native controls remain available if the browser requires another tap.
+    });
+  }
   document.body.style.overflow = "hidden";
 
   modalOverlay.querySelector(".modal-close-action").addEventListener("click", closeProjectModal);
@@ -384,8 +413,16 @@ function openProjectModal(projectId) {
 
 function closeProjectModal() {
   const modalOverlay = document.getElementById("projectModal");
-  if (modalOverlay) {
+  if (modalOverlay?.classList.contains("active")) {
+    const video = modalOverlay.querySelector("video");
+    if (video) {
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+    }
     modalOverlay.classList.remove("active");
+    projectOpener?.focus({ preventScroll: true });
+    projectOpener = null;
     document.body.style.overflow = "";
   }
 }
