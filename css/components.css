@@ -642,7 +642,7 @@ html.motion-ready .btn:active {
 }
 
 .project-banner {
-  height: 210px;
+  aspect-ratio: 16 / 9;
   background: var(--bg-subtle);
   position: relative;
   display: flex;
@@ -684,19 +684,12 @@ html.motion-ready .btn:active {
 
 .project-modal-cover {
   width: 100%;
-  max-height: 360px;
-  object-fit: cover;
-  object-position: center;
+  height: auto;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-subtle);
 }
 
 /* Project film preview and in-page playback */
-.project-demo-banner {
-  height: auto;
-  aspect-ratio: 16 / 9;
-}
-
 .project-demo-trigger {
   position: absolute;
   inset: 0;

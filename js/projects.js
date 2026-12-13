@@ -7,6 +7,7 @@ const projectsData = [
   {
     id: "cms",
     image: "assets/projects/cms.webp",
+    imageAlt: "CMS doctor directory and appointment calendar with available times",
     title: "Clinic Management System (CMS)",
     category: "fullstack",
     company: "DivenAI",
@@ -42,6 +43,7 @@ const projectsData = [
   {
     id: "alarmus",
     image: "assets/projects/alarmus.webp",
+    imageAlt: "Alarmus group list and shared alarms with individual switches",
     title: "Alarmus — Collaborative Alarms",
     category: "mobile",
     company: "DivenAI",
@@ -74,6 +76,7 @@ const projectsData = [
   {
     id: "manetho",
     image: "assets/projects/manetho.webp",
+    imageAlt: "Manetho camera and English translation of an Egyptian inscription",
     title: "Manetho — Hieroglyphic Translation",
     category: "ai",
     company: "Graduation Project",
@@ -105,7 +108,7 @@ const projectsData = [
   {
     id: "yalla-5roga",
     image: "assets/projects/yalla-5roga-meetup.webp",
-    imageAlt: "Yalla 5roga Home, a Smart Meetup search across Cairo and a confirmed café outing",
+    imageAlt: "Yalla 5roga showing Smart Meet routes across Cairo and a confirmed café outing",
     demo: {
       landscape: "assets/projects/yalla-5roga-landscape.mp4",
       vertical: "assets/projects/yalla-5roga-vertical.mp4",
@@ -211,7 +214,7 @@ function initProjects() {
       `).join("");
 
       const coverHtml = project.image
-        ? `<img class="project-cover" src="${LAZY_PLACEHOLDER}" data-src="${project.image}" alt="${project.imageAlt || project.title + ' preview'}" width="1200" height="${project.demo ? 675 : 750}" decoding="async">`
+        ? `<img class="project-cover" src="${LAZY_PLACEHOLDER}" data-src="${project.image}" alt="${project.imageAlt || project.title + ' preview'}" width="1920" height="1080" decoding="async">`
         : `<div class="project-banner-decor"></div>`;
 
       card.innerHTML = `
@@ -317,7 +320,7 @@ function openProjectModal(projectId, opener) {
         <figcaption>Animated demo with fictional data · ${project.demo.duration} · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></figcaption>
       </figure>`
     : project.image
-    ? `<img class="project-modal-cover" src="${project.image}" alt="${project.title} preview" width="1200" height="750" decoding="async">`
+    ? `<img class="project-modal-cover" src="${project.image}" alt="${project.imageAlt || project.title + ' preview'}" width="1920" height="1080" decoding="async">`
     : "";
 
   modalBody.innerHTML = `
