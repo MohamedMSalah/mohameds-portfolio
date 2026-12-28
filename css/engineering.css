@@ -422,6 +422,35 @@ details p:last-child {
   font-size: 1.25rem;
 }
 
+#courses {
+  margin-top: var(--space-12);
+}
+.course-list {
+  margin-top: var(--space-6);
+}
+.course-list li {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: var(--space-8);
+  padding: var(--space-6) 0;
+  border-top: 1px solid var(--border-medium);
+}
+.course-list h4 {
+  font-size: 1.125rem;
+  margin-bottom: var(--space-2);
+}
+.course-list div p {
+  color: var(--primary);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  .course-list li {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+}
+
 .hero-content {
   align-items: center;
   text-align: center;

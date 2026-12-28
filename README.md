@@ -14,6 +14,8 @@ GitHub Pages publishes the root of `main`. The site uses static HTML, CSS and br
 
 ## Updating case studies
 
+Keep [courses and certificates](https://mohamedmsalah.github.io/mohameds-portfolio/#courses) aligned with the CV. Distinguish ongoing study from completed training, and verify certificate access in a signed-out browser before adding links.
+
 Check [Smart Meetup](https://github.com/MohamedMSalah/yalla5roga/blob/main/docs/development/SMART_MEETUP_SEARCH.md) and the implementation before changing the diagrams. Geographic group ranking and personal travel estimates are separate. The Graphify figure summarizes selected source dependencies, not a live graph. Verify deployment details against current operations documentation. Keep private rules and infrastructure configuration out of this repository. Distinguish adapter availability from tested client behavior.
 
 ## Preview and verify
