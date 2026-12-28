@@ -139,18 +139,21 @@ const projectsData = [
     category: "fullstack",
     company: "Independent Project",
     duration: "Ongoing",
-    badge: "In Development",
-    badgeType: "warning",
+    badge: "Live",
+    badgeType: "success",
     summary:
-      "Where should four friends meet if they live across Cairo? I built Yalla 5roga to help groups compare places, vote on a venue and coordinate the outing in one shared chat.",
+      "I built the Flutter app and deployed its Node.js backend on Oracle Cloud. Friends can compare venues, vote and plan outings in a shared chat. The app is live but isn’t yet available on Google Play.",
     overview:
-      "I designed and built the Flutter app and its Node.js backend. Smart Meetup ranks venues using the starting points people agree to share. The group can prioritize shorter distances or a fairer split, then each person can check their own travel options before committing.",
+      "I developed the Flutter app and its backend using Node.js, TypeScript and Express. I deployed the backend on Oracle Cloud, where I run the API, PostgreSQL with PostGIS and the Valhalla routing engine. The app is live but isn’t yet available on Google Play.",
     technologies: [
       "Flutter",
       "TypeScript",
       "PostGIS",
       "MapLibre GL",
       "Valhalla",
+      "Oracle Cloud",
+      "Docker",
+      "Nginx",
       "Dart",
       "Provider",
       "Node.js",
@@ -169,6 +172,7 @@ const projectsData = [
       { label: "Offline catalog", value: "SQLite" },
     ],
     highlights: [
+      "Deployed the backend in Docker on Oracle Cloud, configured Nginx for HTTPS and set up health checks and encrypted database backups.",
       "Built Smart Meetup for existing groups and one-off plans. It compares average distance, the longest trip and the spread between participants, with budget and rating preferences.",
       "Separated venue ranking from personal routing. Opening a result requests travel estimates for that viewer and marks the fastest available option.",
       "Designed a searchable SQLite place catalog with incremental updates and cached map regions for browsing offline.",
