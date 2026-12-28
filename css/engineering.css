@@ -30,11 +30,10 @@ html:root[data-theme="light"] {
   color: var(--text-primary);
 }
 .hero {
-  min-height: min(86vh, 800px);
+  min-height: min(78vh, 720px);
 }
 .hero-grid {
-  grid-template-columns: 1.32fr 1fr;
-  gap: 5%;
+  max-width: 960px;
   align-items: center;
 }
 .hero-role {
@@ -66,7 +65,7 @@ html:root[data-theme="light"] {
   box-shadow: var(--shadow-lg);
   border-top: 3px solid var(--primary);
 }
-.trial h2 {
+.trial h4 {
   font-size: clamp(1.35rem, 2.2vw, 1.85rem);
   margin: 0.7rem 0;
 }
@@ -421,4 +420,50 @@ details p:last-child {
 }
 #modalProjectTitle {
   font-size: 1.25rem;
+}
+
+.hero-content {
+  align-items: center;
+  text-align: center;
+}
+.hero-status-tag {
+  align-self: center;
+}
+.hero-bio {
+  max-width: 70ch;
+}
+.hero-socials,
+.hero-actions {
+  justify-content: center;
+}
+#projectModal:has(#architecture) .modal-card {
+  max-width: 1060px;
+  scroll-padding-top: 7rem;
+  overscroll-behavior: contain;
+}
+#architecture > h3:first-child {
+  margin-top: 0;
+}
+#architecture .trial {
+  margin: 1.25rem 0;
+  box-shadow: none;
+  background: var(--bg-main);
+}
+#architecture .trial p {
+  min-height: 0;
+}
+#architecture .blueprint {
+  background: var(--bg-main);
+}
+@media (max-width: 600px) {
+  #projectModalTitle {
+    font-size: 1rem;
+  }
+  #projectModal .modal-header {
+    gap: 0.5rem;
+  }
+  #architecture .blueprint,
+  #architecture .trial {
+    padding: 0.9rem;
+  }
 }

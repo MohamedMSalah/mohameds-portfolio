@@ -134,7 +134,6 @@
         <nav class="nav-desktop" aria-label="Primary Navigation">
           <a href="#experience" class="nav-link">Experience</a>
           <a href="#projects" class="nav-link">Projects</a>
-          <a href="#architecture" class="nav-link">Yalla 5roga</a>
           <a href="#about" class="nav-link">Mindset</a>
           <a href="#ai" class="nav-link">AI workflow</a>
           <a href="#skills" class="nav-link">Skills</a>
@@ -279,7 +278,6 @@
       <div class="drawer-links">
         <a href="#experience" class="drawer-link">Experience</a>
         <a href="#projects" class="drawer-link">Projects</a>
-        <a href="#architecture" class="drawer-link">Yalla 5roga</a>
         <a href="#about" class="drawer-link">Mindset</a>
         <a href="#ai" class="drawer-link">AI workflow</a>
         <a href="#skills" class="drawer-link">Skills</a>
@@ -436,22 +434,6 @@
 
             <a class="read" href="#about">How I think about engineering</a>
           </div>
-          <figure class="trial">
-            <figcaption>Yalla 5roga · Smart Meetup</figcaption>
-            <h2>Where should three friends meet?</h2>
-            <p>Compare two cafés using fictional distances.</p>
-            <div class="choices" role="group" aria-label="Compare meeting places">
-              <button type="button" aria-pressed="true">Café A</button>
-              <button type="button" aria-pressed="false">Café B</button>
-            </div>
-            <div class="distances" aria-live="polite" aria-atomic="true">
-              <div>Amal <i></i><b>1 km</b></div>
-              <div>Omar <i></i><b>2 km</b></div>
-              <div>Nour <i></i><b>8 km</b></div>
-              <p>11 km in total. Nour travels farther than both friends combined.</p>
-            </div>
-            <a class="read" href="#architecture">Explore the ranking logic</a>
-          </figure>
         </div>
       </section>
       <section id="experience" class="section">
@@ -576,202 +558,221 @@
           <div class="projects-grid" id="projectsGrid">
             <!-- Rendered via js/projects.js -->
           </div>
-        </div>
-      </section>
-
-      <section class="section essay" id="architecture">
-        <div class="container">
-          <h2 class="section-title">Yalla 5roga</h2>
-          <p class="lead">
-            A café near the middle of a map can still leave one friend with a long trip. I built Smart Meetup
-            around two questions. Which places are fair for the group? How would I get there myself?
-          </p>
-          <nav class="jump" aria-label="Yalla 5roga case study">
-            <a class="read" href="#meetup">Smart Meetup</a
-            ><a class="read" href="#decisions">Decision records</a
-            ><a
-              class="read"
-              href="https://github.com/MohamedMSalah/yalla5roga/blob/main/docs/development/SMART_MEETUP_SEARCH.md"
-              >Search design on GitHub</a
-            >
-          </nav>
-          <figure class="blueprint">
-            <figcaption>System architecture · Oracle Cloud</figcaption>
-            <ol class="flow">
-              <li><strong>Flutter</strong>Provider · Dio<br />SQLite catalog</li>
-              <li><strong>REST + Socket.IO</strong>HTTPS and secure sockets</li>
-              <li><strong>Nginx</strong>TLS termination<br />Reverse proxy</li>
-              <li><strong>API in Docker</strong>Node.js · TypeScript<br />Express.js</li>
-            </ol>
-            <p>From the API, each request follows the path it needs.</p>
-            <div class="fan">
-              <div><b>Store and search</b>Prisma and spatial SQL<br />PostgreSQL + PostGIS</div>
-              <div><b>Estimate journeys</b>Private Valhalla engine<br />OpenStreetMap data</div>
-              <div><b>Verify and notify</b>Firebase Auth · App Check<br />WhatsApp verification · FCM</div>
-            </div>
-          </figure>
-          <h3 id="meetup">Smart Meetup</h3>
-          <ol class="flow">
-            <li>Consented locations in Flutter</li>
-            <li>API checks membership</li>
-            <li>PostGIS finds eligible venues</li>
-            <li>Rank by distance and fairness</li>
-            <li>Shared shortlist</li>
-          </ol>
-          <p>
-            I use a spatial index to narrow the search, then check exact geographic distances from each
-            person. When too few places qualify, the search expands in steps. Changing the preference shifts
-            the weight of average distance, the longest trip and the spread between friends.
-          </p>
-          <ol class="flow">
-            <li>Open one venue in Flutter</li>
-            <li>API checks viewer access</li>
-            <li>Valhalla estimates routes</li>
-            <li>Compare time and distance</li>
-          </ol>
-          <p>
-            A river or a one-way street can change the journey. Personal estimates help each viewer compare
-            travel modes while everyone keeps the same shortlist. Transit depends on available routing data.
-          </p>
-          <details>
-            <summary>Place data · How do two cafés with the same name stay distinct?</summary>
-            <ol class="flow">
-              <li>Country</li>
-              <li>Governorate</li>
-              <li>Area</li>
-              <li>Physical place</li>
-            </ol>
-            <ol class="flow">
-              <li>Brand</li>
-              <li>Branch membership</li>
-              <li>Physical place</li>
-              <li>Primary category</li>
-            </ol>
-            <p>
-              A brand can have many branches. An independent venue needs no brand. Each place has its own
-              coordinates, reviews and category, with optional tags.
-            </p>
-            <p>
-              During import I match provider IDs first, then compare normalized names, proximity, category and
-              branch address or contact evidence. Ambiguous matches wait for review. Publication requires
-              verified geography, an active category and eligibility checks. Incremental updates keep the
-              local SQLite catalog useful offline.
-            </p>
-          </details>
-          <details>
-            <summary>Real-time chat · What happens after a disconnect?</summary>
-            <ol class="flow">
-              <li>Queue outgoing message</li>
-              <li>Reconnect and restore room access</li>
-              <li>Reconcile through REST</li>
-              <li>Merge by message ID</li>
-            </ol>
-            <p>
-              The API checks membership before joining a Socket.IO room. Live events update chat and votes.
-              Flutter can retry queued sends and fetch missed history over REST. Matching IDs keep a message
-              from appearing twice when a live event overlaps the history response.
-            </p>
-          </details>
-          <details>
-            <summary>Production · How do I check a release?</summary>
-            <ol class="flow">
-              <li>Start alternate API container</li>
-              <li>Check readiness and routing</li>
-              <li>Switch Nginx upstream</li>
-              <li>Probe again or roll back</li>
-            </ol>
-            <p>
-              I run the Docker services on Linux in Oracle Cloud. Nginx handles HTTPS. PostgreSQL with PostGIS
-              and Valhalla stay on private networks. I monitor service health, routing latency and resource
-              pressure. My recovery checks include encrypted database backups and restore rehearsals. A
-              healthy API alone cannot tell me whether routing data is usable.
-            </p>
-          </details>
-          <h3 id="decisions">Engineering Decisions &amp; Trade-offs</h3>
-          <p>
-            These are implemented choices. The alternatives illustrate the trade-offs. The next checks are
-            ideas for further work.
-          </p>
-          <details>
-            <summary>Flutter · Keep search state out of widgets</summary>
-            <p>Map and list views must agree when preferences change.</p>
-            <p><strong>Alternative</strong> Call HTTP directly from each screen.</p>
-            <p>
-              <strong>Decision</strong> I use Provider for shared state and a Clean Architecture repository
-              contract backed by a remote data source. This lets me test search behavior separately from Dio
-              and the UI.
-            </p>
-            <p>
-              <strong>Trade-off</strong> More interfaces to trace. Next I would profile rebuilds during rapid
-              filter changes.
-            </p>
-          </details>
-          <details>
-            <summary>PostGIS · Bound the work before ranking</summary>
-            <p>Comparing every place against every origin multiplies the work.</p>
-            <p><strong>Alternative</strong> Fetch all coordinates into Node.js.</p>
-            <p>
-              <strong>Decision</strong> I use indexed bounds before exact PostGIS distance checks. PostgreSQL
-              also enforces the area and category relationships. Fewer rows reach the ranking step.
-            </p>
-            <p>
-              <strong>Trade-off</strong> Spatial SQL takes care to tune. I would compare query plans in dense
-              and sparse areas.
-            </p>
-          </details>
-          <details>
-            <summary>Valhalla · Route on demand</summary>
-            <p>A route for every person and every candidate adds requests before anyone opens a place.</p>
-            <p><strong>Alternative</strong> Use a paid directions API for the full matrix.</p>
-            <p>
-              <strong>Decision</strong> I host open-source Valhalla and request personal estimates on demand.
-              I can configure travel modes, batch overlapping requests and limit dependence on per-request
-              pricing.
-            </p>
-            <p>
-              <strong>Trade-off</strong> I maintain graph data, monitor queues and pay for compute. Next I
-              would measure tail latency during graph updates.
-            </p>
-          </details>
-          <details>
-            <summary>Chat · Give REST and Socket.IO different jobs</summary>
-            <p>A phone can lose its connection during a vote.</p>
-            <p><strong>Alternative</strong> Poll continuously or depend entirely on live events.</p>
-            <p>
-              <strong>Decision</strong> I use room events for immediate feedback and REST for recovery. This
-              avoids constant polling and gives the client a way to repair gaps.
-            </p>
-            <p>
-              <strong>Trade-off</strong> Two paths can deliver the same update. I would stress-test reconnects
-              during a release.
-            </p>
-          </details>
-          <details>
-            <summary>Infrastructure · Operate PostgreSQL alongside the API</summary>
-            <p>Where should the spatial database run?</p>
-            <p><strong>Alternative</strong> Keep the earlier managed Neon deployment.</p>
-            <p>
-              <strong>Decision</strong> I moved PostgreSQL and PostGIS to private Docker networking on Oracle
-              Cloud. This gives me control over database versions, backups and resource allocation.
-            </p>
-            <p>
-              <strong>Trade-off</strong> A shared host concentrates failure risk. I would rehearse recovery on
-              a second host and measure restore time.
-            </p>
-          </details>
-          <details>
-            <summary>Agent instructions · Share the baseline</summary>
-            <p>Repeating security and testing instructions across tools invites drift.</p>
-            <p><strong>Alternative</strong> Copy a separate checklist into each project.</p>
-            <p>
-              <strong>Decision</strong> I maintain one versioned baseline with small adapters and project
-              overrides. A change to shared guidance has one owner.
-            </p>
-            <p>
-              <strong>Trade-off</strong> Clients load context differently. I would expand compatibility checks
-              before relying on a new adapter.
-            </p>
-          </details>
+          <div id="projectStudies" hidden>
+            <article class="essay" id="architecture">
+              <h3>System architecture</h3>
+              <p class="lead">
+                A café near the middle of a map can still leave one friend with a long trip. I built Smart
+                Meetup around two questions. Which places are fair for the group? How would I get there
+                myself?
+              </p>
+              <nav class="jump" aria-label="Yalla 5roga case study">
+                <a class="read" href="#meetup">Smart Meetup</a
+                ><a class="read" href="#decisions">Decision records</a
+                ><a
+                  class="read"
+                  href="https://github.com/MohamedMSalah/yalla5roga/blob/main/docs/development/SMART_MEETUP_SEARCH.md"
+                  >Search design on GitHub</a
+                >
+              </nav>
+              <figure class="blueprint">
+                <figcaption>System architecture · Oracle Cloud</figcaption>
+                <ol class="flow">
+                  <li><strong>Flutter</strong>Provider · Dio<br />SQLite catalog</li>
+                  <li><strong>REST + Socket.IO</strong>HTTPS and secure sockets</li>
+                  <li><strong>Nginx</strong>TLS termination<br />Reverse proxy</li>
+                  <li><strong>API in Docker</strong>Node.js · TypeScript<br />Express.js</li>
+                </ol>
+                <p>From the API, each request follows the path it needs.</p>
+                <div class="fan">
+                  <div><b>Store and search</b>Prisma and spatial SQL<br />PostgreSQL + PostGIS</div>
+                  <div><b>Estimate journeys</b>Private Valhalla engine<br />OpenStreetMap data</div>
+                  <div>
+                    <b>Verify and notify</b>Firebase Auth · App Check<br />WhatsApp verification · FCM
+                  </div>
+                </div>
+              </figure>
+              <h3 id="meetup">Smart Meetup</h3>
+              <figure class="trial">
+                <figcaption>Illustrative comparison</figcaption>
+                <h4>Where should three friends meet?</h4>
+                <p>Compare two cafés using fictional distances.</p>
+                <div class="choices" role="group" aria-label="Compare meeting places">
+                  <button type="button" aria-pressed="true">Café A</button>
+                  <button type="button" aria-pressed="false">Café B</button>
+                </div>
+                <div class="distances" aria-live="polite" aria-atomic="true">
+                  <div>Amal <i></i><b>1 km</b></div>
+                  <div>Omar <i></i><b>2 km</b></div>
+                  <div>Nour <i></i><b>8 km</b></div>
+                  <p>11 km in total. Nour travels farther than both friends combined.</p>
+                </div>
+              </figure>
+              <ol class="flow">
+                <li>Consented locations in Flutter</li>
+                <li>API checks membership</li>
+                <li>PostGIS finds eligible venues</li>
+                <li>Rank by distance and fairness</li>
+                <li>Shared shortlist</li>
+              </ol>
+              <p>
+                I use a spatial index to narrow the search, then check exact geographic distances from each
+                person. When too few places qualify, the search expands in steps. Changing the preference
+                shifts the weight of average distance, the longest trip and the spread between friends.
+              </p>
+              <ol class="flow">
+                <li>Open one venue in Flutter</li>
+                <li>API checks viewer access</li>
+                <li>Valhalla estimates routes</li>
+                <li>Compare time and distance</li>
+              </ol>
+              <p>
+                A river or a one-way street can change the journey. Personal estimates help each viewer
+                compare travel modes while everyone keeps the same shortlist. Transit depends on available
+                routing data.
+              </p>
+              <details>
+                <summary>Place data · How do two cafés with the same name stay distinct?</summary>
+                <ol class="flow">
+                  <li>Country</li>
+                  <li>Governorate</li>
+                  <li>Area</li>
+                  <li>Physical place</li>
+                </ol>
+                <ol class="flow">
+                  <li>Brand</li>
+                  <li>Branch membership</li>
+                  <li>Physical place</li>
+                  <li>Primary category</li>
+                </ol>
+                <p>
+                  A brand can have many branches. An independent venue needs no brand. Each place has its own
+                  coordinates, reviews and category, with optional tags.
+                </p>
+                <p>
+                  During import I match provider IDs first, then compare normalized names, proximity, category
+                  and branch address or contact evidence. Ambiguous matches wait for review. Publication
+                  requires verified geography, an active category and eligibility checks. Incremental updates
+                  keep the local SQLite catalog useful offline.
+                </p>
+              </details>
+              <details>
+                <summary>Real-time chat · What happens after a disconnect?</summary>
+                <ol class="flow">
+                  <li>Queue outgoing message</li>
+                  <li>Reconnect and restore room access</li>
+                  <li>Reconcile through REST</li>
+                  <li>Merge by message ID</li>
+                </ol>
+                <p>
+                  The API checks membership before joining a Socket.IO room. Live events update chat and
+                  votes. Flutter can retry queued sends and fetch missed history over REST. Matching IDs keep
+                  a message from appearing twice when a live event overlaps the history response.
+                </p>
+              </details>
+              <details>
+                <summary>Production · How do I check a release?</summary>
+                <ol class="flow">
+                  <li>Start alternate API container</li>
+                  <li>Check readiness and routing</li>
+                  <li>Switch Nginx upstream</li>
+                  <li>Probe again or roll back</li>
+                </ol>
+                <p>
+                  I run the Docker services on Linux in Oracle Cloud. Nginx handles HTTPS. PostgreSQL with
+                  PostGIS and Valhalla stay on private networks. I monitor service health, routing latency and
+                  resource pressure. My recovery checks include encrypted database backups and restore
+                  rehearsals. A healthy API alone cannot tell me whether routing data is usable.
+                </p>
+              </details>
+              <h3 id="decisions">Engineering Decisions &amp; Trade-offs</h3>
+              <p>
+                These are implemented choices. The alternatives illustrate the trade-offs. The next checks are
+                ideas for further work.
+              </p>
+              <details>
+                <summary>Flutter · Keep search state out of widgets</summary>
+                <p>Map and list views must agree when preferences change.</p>
+                <p><strong>Alternative</strong> Call HTTP directly from each screen.</p>
+                <p>
+                  <strong>Decision</strong> I use Provider for shared state and a Clean Architecture
+                  repository contract backed by a remote data source. This lets me test search behavior
+                  separately from Dio and the UI.
+                </p>
+                <p>
+                  <strong>Trade-off</strong> More interfaces to trace. Next I would profile rebuilds during
+                  rapid filter changes.
+                </p>
+              </details>
+              <details>
+                <summary>PostGIS · Bound the work before ranking</summary>
+                <p>Comparing every place against every origin multiplies the work.</p>
+                <p><strong>Alternative</strong> Fetch all coordinates into Node.js.</p>
+                <p>
+                  <strong>Decision</strong> I use indexed bounds before exact PostGIS distance checks.
+                  PostgreSQL also enforces the area and category relationships. Fewer rows reach the ranking
+                  step.
+                </p>
+                <p>
+                  <strong>Trade-off</strong> Spatial SQL takes care to tune. I would compare query plans in
+                  dense and sparse areas.
+                </p>
+              </details>
+              <details>
+                <summary>Valhalla · Route on demand</summary>
+                <p>A route for every person and every candidate adds requests before anyone opens a place.</p>
+                <p><strong>Alternative</strong> Use a paid directions API for the full matrix.</p>
+                <p>
+                  <strong>Decision</strong> I host open-source Valhalla and request personal estimates on
+                  demand. I can configure travel modes, batch overlapping requests and limit dependence on
+                  per-request pricing.
+                </p>
+                <p>
+                  <strong>Trade-off</strong> I maintain graph data, monitor queues and pay for compute. Next I
+                  would measure tail latency during graph updates.
+                </p>
+              </details>
+              <details>
+                <summary>Chat · Give REST and Socket.IO different jobs</summary>
+                <p>A phone can lose its connection during a vote.</p>
+                <p><strong>Alternative</strong> Poll continuously or depend entirely on live events.</p>
+                <p>
+                  <strong>Decision</strong> I use room events for immediate feedback and REST for recovery.
+                  This avoids constant polling and gives the client a way to repair gaps.
+                </p>
+                <p>
+                  <strong>Trade-off</strong> Two paths can deliver the same update. I would stress-test
+                  reconnects during a release.
+                </p>
+              </details>
+              <details>
+                <summary>Infrastructure · Operate PostgreSQL alongside the API</summary>
+                <p>Where should the spatial database run?</p>
+                <p><strong>Alternative</strong> Keep the earlier managed Neon deployment.</p>
+                <p>
+                  <strong>Decision</strong> I moved PostgreSQL and PostGIS to private Docker networking on
+                  Oracle Cloud. This gives me control over database versions, backups and resource allocation.
+                </p>
+                <p>
+                  <strong>Trade-off</strong> A shared host concentrates failure risk. I would rehearse
+                  recovery on a second host and measure restore time.
+                </p>
+              </details>
+              <details>
+                <summary>Agent instructions · Share the baseline</summary>
+                <p>Repeating security and testing instructions across tools invites drift.</p>
+                <p><strong>Alternative</strong> Copy a separate checklist into each project.</p>
+                <p>
+                  <strong>Decision</strong> I maintain one versioned baseline with small adapters and project
+                  overrides. A change to shared guidance has one owner.
+                </p>
+                <p>
+                  <strong>Trade-off</strong> Clients load context differently. I would expand compatibility
+                  checks before relying on a new adapter.
+                </p>
+              </details>
+            </article>
+          </div>
         </div>
       </section>
       <section class="section essay" id="about">
@@ -1333,7 +1334,6 @@
           <div>
             <h3 class="footer-col-title">Engineering</h3>
             <div class="footer-links">
-              <a href="#architecture" class="footer-link">Architecture</a>
               <a href="#ai" class="footer-link">AI workflow</a>
               <a href="#education" class="footer-link">Education</a>
               <a href="#contact" class="footer-link">Contact</a>

@@ -8,8 +8,8 @@ GitHub Pages publishes the root of `main`. The site uses static HTML, CSS and br
 
 - `index.html` contains the profile, experience, case studies, decisions, workflows and skills. Native disclosures keep technical details accessible without a diagram library.
 - `css/engineering.css` extends the existing theme, layout and component styles. Check both themes before publishing.
-- `js/main.js` manages navigation, theme, focus and the illustrative café comparison. The distances are fictional and the example makes no routing requests.
-- `js/projects.js` supplies the filterable gallery and project dialogs. Use a null GitHub field for private work.
+- `js/main.js` manages navigation, theme, focus and the illustrative café comparison inside the Yalla 5roga dialog. The distances are fictional and the example makes no routing requests.
+- `js/projects.js` supplies the filterable gallery and project dialogs. The Yalla 5roga dialog hosts the architecture study and supports direct links to #architecture, #meetup and #decisions. Use a null GitHub field for private work.
 - `js/contact.js` prepares a message in the visitor’s email client. There is no server-side form submission.
 
 ## Updating case studies

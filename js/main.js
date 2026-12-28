@@ -162,7 +162,7 @@ document.addEventListener("keydown", (event) => {
   const panel =
     document.querySelector(".modal-overlay.active") || document.querySelector(".mobile-drawer.open");
   if (!panel) return;
-  const items = panel.querySelectorAll("button, a[href], video[controls]");
+  const items = panel.querySelectorAll("button, a[href], video[controls], summary");
   const first = items[0];
   const last = items[items.length - 1];
   if (document.activeElement === (event.shiftKey ? first : last)) {

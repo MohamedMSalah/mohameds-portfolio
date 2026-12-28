@@ -430,7 +430,7 @@ function openProjectModal(projectId, opener) {
       </ul>
     </div>
 
-    <div>
+    <div class="project-architecture">
       <h4 style="margin-bottom: 0.75rem; font-size: 1.0625rem;">Architecture & Tech Stack</h4>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.75rem;">
         <div style="background: var(--bg-main); padding: 0.875rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
@@ -501,7 +501,7 @@ function openProjectModal(projectId, opener) {
       </div>
     </div>
 
-    <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle);">
+    <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.75rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle);">
       ${project.live ? `<a href="${project.live}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm"><span>Watch Demo</span></a>` : ""}
       ${
         project.github
@@ -514,6 +514,10 @@ function openProjectModal(projectId, opener) {
       <button class="btn btn-primary btn-sm modal-close-action">Close Details</button>
     </div>
   `;
+
+  if (project.id === "yalla-5roga") {
+    modalBody.querySelector(".project-architecture").replaceWith(document.getElementById("architecture"));
+  }
 
   projectOpener = opener;
   modalOverlay.querySelector(".modal-card").scrollTop = 0;
@@ -538,6 +542,11 @@ function closeProjectModal() {
       video.pause();
       video.removeAttribute("src");
       video.load();
+    }
+    const study = modalOverlay.querySelector("#architecture");
+    if (study) {
+      document.getElementById("projectStudies").append(study);
+      if (isStudyLink()) history.replaceState(null, "", "#projects");
     }
     modalOverlay.classList.remove("active");
     projectOpener?.focus({ preventScroll: true });
@@ -570,4 +579,27 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   initProjects();
+  window.addEventListener("hashchange", followStudyLink);
+  followStudyLink();
 });
+
+function isStudyLink() {
+  return ["#architecture", "#meetup", "#decisions"].includes(location.hash);
+}
+
+function followStudyLink() {
+  const dialog = document.getElementById("projectModal");
+  if (!isStudyLink()) {
+    if (dialog.querySelector("#architecture")) closeProjectModal();
+    return;
+  }
+  if (!dialog.querySelector("#architecture")) {
+    const opener = document.querySelector('.view-details-btn[data-id="yalla-5roga"]');
+    document.getElementById("projects").scrollIntoView({ behavior: "instant" });
+    openProjectModal("yalla-5roga", opener);
+  }
+  const target = document.querySelector(location.hash);
+  target.tabIndex = -1;
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ behavior: "instant" });
+}
