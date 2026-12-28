@@ -23,11 +23,6 @@
     gap: var(--space-4);
   }
 
-  .education-card {
-    grid-template-columns: 1fr;
-    gap: var(--space-6);
-  }
-
   .contact-grid {
     grid-template-columns: 1fr;
     gap: var(--space-8);
@@ -36,6 +31,13 @@
   .footer-grid {
     grid-template-columns: 1fr 1fr;
     gap: var(--space-8);
+  }
+}
+
+@media (max-width: 760px) {
+  .education-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
   }
 }
 

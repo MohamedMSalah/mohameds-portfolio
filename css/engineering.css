@@ -415,9 +415,6 @@ details p:last-child {
 .timeline-company span:only-child {
   color: var(--accent-emerald);
 }
-.education-card .badge {
-  align-self: flex-start;
-}
 #modalProjectTitle {
   font-size: 1.25rem;
 }
@@ -428,34 +425,24 @@ details p:last-child {
 .course-list {
   margin-top: var(--space-6);
 }
-.course-list .btn {
-  display: flex;
-  width: fit-content;
-  min-height: 44px;
-  margin-top: var(--space-3);
-  color: var(--primary);
-}
-.course-list li {
-  display: grid;
-  grid-template-columns: 2fr 3fr;
-  gap: var(--space-8);
-  padding: var(--space-6) 0;
-  border-top: 1px solid var(--border-medium);
-}
 .course-list h4 {
-  font-size: 1.125rem;
+  font-size: 1.1875rem;
   margin-bottom: var(--space-2);
 }
 .course-list div p {
-  color: var(--primary);
   font-size: 0.9375rem;
-  font-weight: 600;
 }
-@media (max-width: 760px) {
-  .course-list li {
-    grid-template-columns: 1fr;
-    gap: var(--space-3);
-  }
+.course-list .btn {
+  align-self: flex-end;
+  margin-top: auto;
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+  color: var(--primary);
+  background: var(--gradient-subtle);
+}
+.course-list .btn:hover {
+  border-color: var(--primary);
 }
 
 .hero-content {
