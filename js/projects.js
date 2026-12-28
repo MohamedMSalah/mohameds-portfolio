@@ -12,33 +12,43 @@ const projectsData = [
     category: "fullstack",
     company: "DivenAI",
     duration: "May 2025 – Jul 2025",
-    badge: "Production / Enterprise",
+    badge: "Healthcare",
     badgeType: "primary",
-    summary: "An end-to-end healthcare platform connecting Patients, Doctors, and Administrators with full appointment scheduling, diagnosis tracking, and medical record management.",
-    technologies: ["Flutter", ".NET", "C#", "SQL Server", "REST APIs", "Swagger", "Entity Framework Core", "JWT / RBAC"],
+    summary:
+      "An end-to-end healthcare platform connecting Patients, Doctors, and Administrators with full appointment scheduling, diagnosis tracking, and medical record management.",
+    technologies: [
+      "Flutter",
+      ".NET",
+      "C#",
+      "SQL Server",
+      "REST APIs",
+      "Swagger",
+      "Entity Framework Core",
+      "JWT / RBAC",
+    ],
     metrics: [
-      { label: "Database Schema", value: "15+ Tables" },
-      { label: "REST Endpoints", value: "10+ Endpoints" },
+      { label: "Database Schema", value: "Relational" },
+      { label: "REST Endpoints", value: "REST" },
       { label: "Role Workflows", value: "3 User Roles" },
-      { label: "API Validation", value: "100% Swagger" }
+      { label: "API Validation", value: "Swagger" },
     ],
     highlights: [
-      "Designed the complete relational database architecture from scratch with 15+ normalized SQL tables.",
+      "Designed the complete relational database architecture from scratch with normalized SQL tables.",
       "Implemented robust PK/FK relationships covering patients, doctors, appointments, diagnoses, medications, and medical records.",
       "Engineered cross-platform Flutter frontend ensuring 60 FPS smooth interactions and clean role-based dashboards.",
       "Developed high-performance ASP.NET Core backend with Entity Framework Core and role-based access control (RBAC).",
-      "Implemented 10+ RESTful API endpoints for secure authentication, doctor schedule management, real-time booking, and patient records.",
-      "Thoroughly tested and validated all API contracts using Postman test suites."
+      "Implemented RESTful API endpoints for secure authentication, doctor schedule management, real-time booking, and patient records.",
+      "Thoroughly tested and validated all API contracts using Postman test suites.",
     ],
     architectureDetails: {
       frontend: "Flutter (Dart) with Clean Architecture and BLoC State Management",
       backend: "ASP.NET Core Web API with C#, Dependency Injection, and Repository Pattern",
-      database: "Microsoft SQL Server with 15+ normalized relational tables and EF Core Migrations",
-      security: "OAuth 2.0 / JWT Authentication with strict Role-Based Access Control (Admin, Doctor, Patient)"
+      database: "Microsoft SQL Server with normalized relational tables and EF Core Migrations",
+      security:
+        "OAuth 2.0 / JWT Authentication with strict Role-Based Access Control (Admin, Doctor, Patient)",
     },
-    github: "https://github.com/MohamedMSalah",
-    privateRepo: true,
-    live: null
+    github: null,
+    live: null,
   },
   {
     id: "alarmus",
@@ -50,28 +60,36 @@ const projectsData = [
     duration: "Jan 2025 – Feb 2025",
     badge: "Real-time / Utility",
     badgeType: "primary",
-    summary: "Real-time notification-based collaborative alarm application allowing groups to coordinate schedules and wake-up alerts simultaneously.",
-    technologies: ["Flutter", ".NET", "REST APIs", "Swagger", "Firebase Cloud Messaging", "Push Notifications"],
+    summary:
+      "Real-time notification-based collaborative alarm application allowing groups to coordinate schedules and wake-up alerts simultaneously.",
+    technologies: [
+      "Flutter",
+      ".NET",
+      "REST APIs",
+      "Swagger",
+      "Firebase Cloud Messaging",
+      "Push Notifications",
+    ],
     metrics: [
-      { label: "Coordination Gain", value: "40% Boost" },
-      { label: "Group Testing", value: "10+ Members" },
-      { label: "Swagger APIs", value: "10+ Endpoints" },
-      { label: "Client Stack", value: "Flutter Mobile" }
+      { label: "Delivery", value: "Push" },
+      { label: "Access", value: "Group roles" },
+      { label: "Swagger APIs", value: "REST" },
+      { label: "Client Stack", value: "Flutter Mobile" },
     ],
     highlights: [
-      "Built a real-time, notification-based alarm app supporting group creation and member management, reducing missed coordination events by 40%.",
-      "Enabled group owners/moderators to trigger simultaneous notifications across all group members (tested with groups of up to 10+), cutting manual coordination time.",
-      "Integrated Flutter frontend with a .NET backend via 10+ Swagger-documented endpoints for streamlined communication."
+      "Built a real-time, notification-based alarm app supporting group creation and member management.",
+      "Enabled group owners/moderators to trigger simultaneous notifications across all group members.",
+      "Integrated Flutter frontend with a .NET backend via Swagger-documented endpoints for streamlined communication.",
     ],
     architectureDetails: {
       frontend: "Flutter cross-platform application with custom alarm background services and push listeners",
       backend: "ASP.NET Core backend coordinating group triggers and device token registries",
-      notifications: "Firebase Cloud Messaging (FCM) & local scheduled notifications with high-priority channels",
-      apiDoc: "OpenAPI / Swagger documentation for seamless API contract testing"
+      notifications:
+        "Firebase Cloud Messaging (FCM) & local scheduled notifications with high-priority channels",
+      apiDoc: "OpenAPI / Swagger documentation for seamless API contract testing",
     },
-    github: "https://github.com/MohamedMSalah",
-    privateRepo: true,
-    live: null
+    github: null,
+    live: null,
   },
   {
     id: "manetho",
@@ -83,27 +101,29 @@ const projectsData = [
     duration: "May 2024 – Jun 2024",
     badge: "Graduation Project • A+",
     badgeType: "success",
-    summary: "My graduation project, awarded an A+ degree. An intelligent Flutter mobile application leveraging dual AI models (Computer Vision + NLP) to detect, segment, and translate ancient Egyptian hieroglyphic symbols into modern text.",
+    summary:
+      "My graduation project, awarded an A+ degree. An intelligent Flutter mobile application leveraging dual AI models (Computer Vision + NLP) to detect, segment, and translate ancient Egyptian hieroglyphic symbols into modern text.",
     technologies: ["Flutter", "AI / Deep Learning", "Computer Vision", "NLP", "REST APIs", "Dart"],
     metrics: [
-      { label: "Model Accuracy", value: "80% Accuracy" },
-      { label: "Avg Latency", value: "< 10 Seconds" },
+      { label: "Recognition", value: "Vision" },
+      { label: "Translation", value: "NLP" },
       { label: "Graduation Award", value: "2nd Place" },
-      { label: "AI Models", value: "2 Pipelines" }
+      { label: "AI Models", value: "2 Pipelines" },
     ],
     highlights: [
       "Awarded 2nd Place Overall in a university-wide graduation project evaluation conducted under ITI supervision across Computer Science and Engineering faculties.",
       "Developed an AI-powered mobile app that translates ancient Egyptian hieroglyphs into readable text by integrating computer vision and NLP models.",
-      "Achieved 80% recognition accuracy on benchmark symbol datasets and real-world artifact images.",
-      "Optimized API inference orchestration to deliver responses in under 10 seconds average end-to-end response time."
     ],
     architectureDetails: {
-      frontend: "Flutter camera capture interface with real-time bounding box overlays and translation history",
-      aiPipeline: "Custom Computer Vision detector paired with NLP translation model deployed via RESTful backend services",
-      integration: "Asynchronous HTTP/Dio streaming client handling image payloads and structured JSON response decoding"
+      frontend:
+        "Flutter camera capture interface with real-time bounding box overlays and translation history",
+      aiPipeline:
+        "Custom Computer Vision detector paired with NLP translation model deployed via RESTful backend services",
+      integration:
+        "Asynchronous HTTP/Dio streaming client handling image payloads and structured JSON response decoding",
     },
     github: "https://github.com/MohamedMSalah/Manetho-ui",
-    live: "https://drive.google.com/file/d/1N49T9pdcN28onWsco0vkZUEUgJy_c_99/view?usp=drivesdk"
+    live: "https://drive.google.com/file/d/1N49T9pdcN28onWsco0vkZUEUgJy_c_99/view?usp=drivesdk",
   },
   {
     id: "yalla-5roga",
@@ -113,7 +133,7 @@ const projectsData = [
       landscape: "assets/projects/yalla-5roga-landscape.mp4",
       vertical: "assets/projects/yalla-5roga-vertical.mp4",
       portraitPoster: "assets/projects/yalla-5roga-portrait.webp",
-      duration: "1:09"
+      duration: "1:09",
     },
     title: "Yalla 5roga — Social Outing Planner",
     category: "fullstack",
@@ -121,32 +141,55 @@ const projectsData = [
     duration: "Ongoing",
     badge: "In Development",
     badgeType: "warning",
-    summary: "Where should four friends meet if they live across Cairo? I built Yalla 5roga to help groups compare places, vote on a venue and coordinate the outing in one shared chat.",
-    overview: "I designed and built the Flutter app and its Node.js backend. Smart Meetup ranks venues using the starting points people agree to share. The group can prioritize shorter distances or a fairer split, then each person can check their own travel options before committing.",
-    technologies: ["Flutter", "TypeScript", "PostGIS", "MapLibre GL", "Valhalla", "Dart", "Provider", "Node.js", "Express", "Prisma", "PostgreSQL", "SQLite", "Firebase", "Socket.IO", "Cloudflare R2"],
+    summary:
+      "Where should four friends meet if they live across Cairo? I built Yalla 5roga to help groups compare places, vote on a venue and coordinate the outing in one shared chat.",
+    overview:
+      "I designed and built the Flutter app and its Node.js backend. Smart Meetup ranks venues using the starting points people agree to share. The group can prioritize shorter distances or a fairer split, then each person can check their own travel options before committing.",
+    technologies: [
+      "Flutter",
+      "TypeScript",
+      "PostGIS",
+      "MapLibre GL",
+      "Valhalla",
+      "Dart",
+      "Provider",
+      "Node.js",
+      "Express",
+      "Prisma",
+      "PostgreSQL",
+      "SQLite",
+      "Firebase",
+      "Socket.IO",
+      "Cloudflare R2",
+    ],
     metrics: [
       { label: "Role", value: "Solo developer" },
       { label: "Languages", value: "Arabic & English" },
       { label: "Venue ranking", value: "PostGIS" },
-      { label: "Offline catalog", value: "SQLite" }
+      { label: "Offline catalog", value: "SQLite" },
     ],
     highlights: [
       "Built Smart Meetup for existing groups and one-off plans. It compares average distance, the longest trip and the spread between participants, with budget and rating preferences.",
       "Separated venue ranking from personal routing. Opening a result requests travel estimates for that viewer and marks the fastest available option.",
       "Designed a searchable SQLite place catalog with incremental updates and cached map regions for browsing offline.",
       "Connected invitations, venue voting, RSVPs, check-ins and outing chat. Queued messages can be sent after reconnecting.",
-      "Redesigned sign-in and onboarding, added saved starting locations and built bilingual layouts with right-to-left navigation and light and dark themes."
+      "Redesigned sign-in and onboarding, added saved starting locations and built bilingual layouts with right-to-left navigation and light and dark themes.",
     ],
     architectureDetails: {
-      frontend: "Flutter and Provider organize the app by feature. MapLibre renders venue markers and shared search areas.",
-      backend: "Express and TypeScript serve the REST API. A private Valhalla service estimates travel on OpenStreetMap roads.",
-      database: "Prisma manages the PostgreSQL schema on Neon. PostGIS narrows venue searches by geography, while SQLite stores the mobile catalog.",
-      security: "Firebase Authentication identifies users. Group membership and location permissions govern access to planning data.",
-      realtime: "Socket.IO updates chat and votes. Firebase Cloud Messaging delivers invitation and outing notifications."
+      frontend:
+        "Flutter and Provider organize the app by feature. MapLibre renders venue markers and shared search areas.",
+      backend:
+        "Express and TypeScript serve the REST API. A private Valhalla service estimates travel on OpenStreetMap roads.",
+      database:
+        "Prisma manages the PostgreSQL schema. PostGIS narrows venue searches by geography, while SQLite stores the mobile catalog.",
+      security:
+        "Firebase Authentication identifies users. Group membership and location permissions govern access to planning data.",
+      realtime:
+        "Socket.IO updates chat and votes. Firebase Cloud Messaging delivers invitation and outing notifications.",
     },
     github: "https://github.com/MohamedMSalah/yalla5roga",
-    live: null
-  }
+    live: null,
+  },
 ];
 
 const projectOrder = ["yalla-5roga", "cms", "alarmus", "manetho"];
@@ -154,15 +197,19 @@ projectsData.sort((a, b) => projectOrder.indexOf(a.id) - projectOrder.indexOf(b.
 
 const LAZY_PLACEHOLDER = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 
-const lazyImageObserver = "IntersectionObserver" in window
-  ? new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      loadLazyPicture(entry.target);
-      lazyImageObserver.unobserve(entry.target);
-    });
-  }, { rootMargin: "240px 0px", threshold: 0.01 })
-  : null;
+const lazyImageObserver =
+  "IntersectionObserver" in window
+    ? new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            loadLazyPicture(entry.target);
+            lazyImageObserver.unobserve(entry.target);
+          });
+        },
+        { rootMargin: "240px 0px", threshold: 0.01 },
+      )
+    : null;
 
 function loadLazyPicture(img) {
   const src = img.dataset.src;
@@ -194,35 +241,53 @@ function initProjects() {
   function renderProjects(filter = "all") {
     container.innerHTML = "";
 
-    const filtered = filter === "all"
-      ? projectsData
-      : projectsData.filter(p => p.category === filter || (filter === "mobile" && (p.category === "mobile" || p.technologies.includes("Flutter"))));
+    const filtered =
+      filter === "all"
+        ? projectsData
+        : projectsData.filter(
+            (p) =>
+              p.category === filter ||
+              (filter === "mobile" && (p.category === "mobile" || p.technologies.includes("Flutter"))),
+          );
 
-    filtered.forEach(project => {
+    filtered.forEach((project) => {
       const card = document.createElement("div");
       card.className = "project-card";
 
-      const metricsHtml = project.metrics.map(m => `
+      const metricsHtml = project.metrics
+        .map(
+          (m) => `
         <div class="project-metric-item">
           <span class="project-metric-val">${m.value}</span>
           <span class="project-metric-lbl">${m.label}</span>
         </div>
-      `).join("");
+      `,
+        )
+        .join("");
 
-      const tagsHtml = project.technologies.slice(0, 5).map(t => `
+      const tagsHtml = project.technologies
+        .slice(0, 5)
+        .map(
+          (t) => `
         <span class="tech-tag">${t}</span>
-      `).join("");
+      `,
+        )
+        .join("");
 
       const coverHtml = project.image
-        ? `<img class="project-cover" src="${LAZY_PLACEHOLDER}" data-src="${project.image}" alt="${project.imageAlt || project.title + ' preview'}" width="1920" height="1080" decoding="async">`
+        ? `<img class="project-cover" src="${LAZY_PLACEHOLDER}" data-src="${project.image}" alt="${project.imageAlt || project.title + " preview"}" width="1920" height="1080" decoding="async">`
         : `<div class="project-banner-decor"></div>`;
 
       card.innerHTML = `
-        <div class="project-banner${project.demo ? ' project-demo-banner' : ''}">
+        <div class="project-banner${project.demo ? " project-demo-banner" : ""}">
           ${coverHtml}
-          ${project.demo ? `<button type="button" class="project-demo-trigger" data-id="${project.id}" aria-label="Watch ${project.title} demo, ${project.demo.duration}" aria-haspopup="dialog">
+          ${
+            project.demo
+              ? `<button type="button" class="project-demo-trigger" data-id="${project.id}" aria-label="Watch ${project.title} demo, ${project.demo.duration}" aria-haspopup="dialog">
             <span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1L14 8 3 15Z"/></svg>Watch demo <small>${project.demo.duration}</small></span>
-          </button>` : ""}
+          </button>`
+              : ""
+          }
         </div>
         <div class="project-body">
           <div class="project-header-meta">
@@ -236,22 +301,31 @@ function initProjects() {
           <div class="project-metrics-strip">
             ${metricsHtml}
           </div>
+          ${project.id === "yalla-5roga" ? '<a class="read" href="#architecture">Explore system architecture</a>' : ""}
           <div class="project-tech-tags">
             ${tagsHtml}
-            ${project.technologies.length > 5 ? `<span class="tech-tag">+${project.technologies.length - 5} more</span>` : ''}
+            ${project.technologies.length > 5 ? `<span class="tech-tag">+${project.technologies.length - 5} more</span>` : ""}
           </div>
           <div class="project-footer">
             <button class="btn btn-outline btn-sm view-details-btn" data-id="${project.id}">
-              <span>View Full Details</span>
+              <span>View details</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </button>
             <div style="display: flex; gap: 0.5rem;">
-              <a href="${project.github}" target="_blank" rel="noopener noreferrer" class="btn btn-icon btn-sm" title="View on GitHub" aria-label="View on GitHub"${project.privateRepo ? ' data-private-repo="true"' : ""}>
+              ${
+                project.github
+                  ? `<a href="${project.github}" target="_blank" rel="noopener noreferrer" class="btn btn-icon btn-sm" title="View on GitHub" aria-label="View on GitHub">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-              </a>
-              ${project.live ? `<a href="${project.live}" target="_blank" rel="noopener noreferrer" class="btn btn-icon btn-sm" title="Watch demo video" aria-label="Watch demo video">
+              </a>`
+                  : "<span>Private source</span>"
+              }
+              ${
+                project.live
+                  ? `<a href="${project.live}" target="_blank" rel="noopener noreferrer" class="btn btn-icon btn-sm" title="Watch demo video" aria-label="Watch demo video">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11.04-6.86a1 1 0 0 0 0-1.72L9.5 4.28A1 1 0 0 0 8 5.14z"/></svg>
-              </a>` : ""}
+              </a>`
+                  : ""
+              }
             </div>
           </div>
         </div>
@@ -263,7 +337,7 @@ function initProjects() {
     observeLazyPictures(container);
 
     // Reattach modal click handlers
-    container.querySelectorAll(".view-details-btn, .project-demo-trigger").forEach(btn => {
+    container.querySelectorAll(".view-details-btn, .project-demo-trigger").forEach((btn) => {
       btn.addEventListener("click", () => {
         const id = btn.getAttribute("data-id");
         openProjectModal(id, btn);
@@ -272,9 +346,14 @@ function initProjects() {
   }
 
   // Filter clicks
-  filterButtons.forEach(btn => {
+  filterButtons.forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(btn.classList.contains("active")));
     btn.addEventListener("click", () => {
-      filterButtons.forEach(b => b.classList.remove("active"));
+      filterButtons.forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-pressed", "false");
+      });
+      btn.setAttribute("aria-pressed", "true");
       btn.classList.add("active");
       const filter = btn.getAttribute("data-filter");
       renderProjects(filter);
@@ -289,7 +368,7 @@ function initProjects() {
 let projectOpener;
 
 function openProjectModal(projectId, opener) {
-  const project = projectsData.find(p => p.id === projectId);
+  const project = projectsData.find((p) => p.id === projectId);
   if (!project) return;
 
   const modalOverlay = document.getElementById("projectModal");
@@ -300,28 +379,37 @@ function openProjectModal(projectId, opener) {
 
   modalTitle.textContent = project.title;
 
-  const highlightsList = project.highlights.map(h => `
+  const highlightsList = project.highlights
+    .map(
+      (h) => `
     <li style="margin-bottom: 0.625rem; display: flex; align-items: flex-start; gap: 0.5rem;">
       <span style="color: var(--primary); font-weight: bold; line-height: 1;">✓</span>
       <span>${h}</span>
     </li>
-  `).join("");
+  `,
+    )
+    .join("");
 
-  const techPills = project.technologies.map(t => `
+  const techPills = project.technologies
+    .map(
+      (t) => `
     <span class="tech-tag">${t}</span>
-  `).join("");
+  `,
+    )
+    .join("");
 
-  const portrait = project.demo && window.matchMedia("(max-width: 600px) and (orientation: portrait)").matches;
+  const portrait =
+    project.demo && window.matchMedia("(max-width: 600px) and (orientation: portrait)").matches;
   const coverHtml = project.demo
     ? `<figure class="project-film">
-        <video controls playsinline preload="none" class="${portrait ? 'portrait-film' : ''}"
+        <video controls playsinline preload="none" class="${portrait ? "portrait-film" : ""}"
           aria-label="${project.title} animated demo" poster="${portrait ? project.demo.portraitPoster : project.image}"
           src="${portrait ? project.demo.vertical : project.demo.landscape}"></video>
         <figcaption>Animated demo with fictional data · ${project.demo.duration} · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></figcaption>
       </figure>`
     : project.image
-    ? `<img class="project-modal-cover" src="${project.image}" alt="${project.imageAlt || project.title + ' preview'}" width="1920" height="1080" decoding="async">`
-    : "";
+      ? `<img class="project-modal-cover" src="${project.image}" alt="${project.imageAlt || project.title + " preview"}" width="1920" height="1080" decoding="async">`
+      : "";
 
   modalBody.innerHTML = `
     ${coverHtml}
@@ -349,36 +437,60 @@ function openProjectModal(projectId, opener) {
           <strong style="color: var(--text-primary); font-size: 0.8125rem; display: block; margin-bottom: 0.25rem;">Client / Mobile</strong>
           <span style="font-size: 0.8125rem; color: var(--text-secondary);">${project.architectureDetails.frontend}</span>
         </div>
-        ${project.architectureDetails.backend ? `
+        ${
+          project.architectureDetails.backend
+            ? `
         <div style="background: var(--bg-main); padding: 0.875rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
           <strong style="color: var(--text-primary); font-size: 0.8125rem; display: block; margin-bottom: 0.25rem;">Backend & APIs</strong>
           <span style="font-size: 0.8125rem; color: var(--text-secondary);">${project.architectureDetails.backend}</span>
-        </div>` : ''}
-        ${project.architectureDetails.database ? `
+        </div>`
+            : ""
+        }
+        ${
+          project.architectureDetails.database
+            ? `
         <div style="background: var(--bg-main); padding: 0.875rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
           <strong style="color: var(--text-primary); font-size: 0.8125rem; display: block; margin-bottom: 0.25rem;">Database & Models</strong>
           <span style="font-size: 0.8125rem; color: var(--text-secondary);">${project.architectureDetails.database}</span>
-        </div>` : ''}
-        ${project.architectureDetails.security ? `
+        </div>`
+            : ""
+        }
+        ${
+          project.architectureDetails.security
+            ? `
         <div style="background: var(--bg-main); padding: 0.875rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
           <strong style="color: var(--text-primary); font-size: 0.8125rem; display: block; margin-bottom: 0.25rem;">Security & Auth</strong>
           <span style="font-size: 0.8125rem; color: var(--text-secondary);">${project.architectureDetails.security}</span>
-        </div>` : ''}
-        ${project.architectureDetails.aiPipeline ? `
+        </div>`
+            : ""
+        }
+        ${
+          project.architectureDetails.aiPipeline
+            ? `
         <div style="background: var(--bg-main); padding: 0.875rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
           <strong style="color: var(--text-primary); font-size: 0.8125rem; display: block; margin-bottom: 0.25rem;">AI Models</strong>
           <span style="font-size: 0.8125rem; color: var(--text-secondary);">${project.architectureDetails.aiPipeline}</span>
-        </div>` : ''}
-        ${project.architectureDetails.realtime ? `
+        </div>`
+            : ""
+        }
+        ${
+          project.architectureDetails.realtime
+            ? `
         <div style="background: var(--bg-main); padding: 0.875rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
           <strong style="color: var(--text-primary); font-size: 0.8125rem; display: block; margin-bottom: 0.25rem;">Real-time & Maps</strong>
           <span style="font-size: 0.8125rem; color: var(--text-secondary);">${project.architectureDetails.realtime}</span>
-        </div>` : ''}
-        ${project.architectureDetails.notifications ? `
+        </div>`
+            : ""
+        }
+        ${
+          project.architectureDetails.notifications
+            ? `
         <div style="background: var(--bg-main); padding: 0.875rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
           <strong style="color: var(--text-primary); font-size: 0.8125rem; display: block; margin-bottom: 0.25rem;">Notifications</strong>
           <span style="font-size: 0.8125rem; color: var(--text-secondary);">${project.architectureDetails.notifications}</span>
-        </div>` : ''}
+        </div>`
+            : ""
+        }
       </div>
     </div>
 
@@ -391,10 +503,14 @@ function openProjectModal(projectId, opener) {
 
     <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle);">
       ${project.live ? `<a href="${project.live}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm"><span>Watch Demo</span></a>` : ""}
-      <a href="${project.github}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm"${project.privateRepo ? ' data-private-repo="true"' : ""}>
+      ${
+        project.github
+          ? `<a href="${project.github}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
         <span>View Code</span>
-      </a>
+      </a>`
+          : "<span>Private source</span>"
+      }
       <button class="btn btn-primary btn-sm modal-close-action">Close Details</button>
     </div>
   `;
@@ -429,13 +545,6 @@ function closeProjectModal() {
     document.body.style.overflow = "";
   }
 }
-
-document.addEventListener("click", (event) => {
-  const link = event.target instanceof Element ? event.target.closest("[data-private-repo]") : null;
-  if (!link) return;
-  event.preventDefault();
-  showToast("This source code is private and owned by an organization");
-});
 
 // Global modal dismiss on ESC or overlay click
 document.addEventListener("DOMContentLoaded", () => {

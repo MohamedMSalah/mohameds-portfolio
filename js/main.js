@@ -10,11 +10,11 @@ function initTheme() {
 
   document.documentElement.setAttribute("data-theme", savedTheme);
 
-  themeToggleButtons.forEach(btn => {
+  themeToggleButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       const currentTheme = document.documentElement.getAttribute("data-theme") || "dark";
       const nextTheme = currentTheme === "dark" ? "light" : "dark";
-      
+
       document.documentElement.setAttribute("data-theme", nextTheme);
       localStorage.setItem("portfolio-theme", nextTheme);
     });
@@ -42,12 +42,18 @@ function initNavigation() {
 
   // Mobile menu open/close
   function openDrawer() {
+    mobileDrawer.inert = false;
+    mobileMenuBtn.setAttribute("aria-expanded", "true");
+    closeDrawerBtn.focus();
     mobileDrawer?.classList.add("open");
     drawerOverlay?.classList.add("open");
     document.body.style.overflow = "hidden";
   }
 
   function closeDrawer() {
+    mobileDrawer.inert = true;
+    mobileMenuBtn.setAttribute("aria-expanded", "false");
+    mobileMenuBtn.focus();
     mobileDrawer?.classList.remove("open");
     drawerOverlay?.classList.remove("open");
     document.body.style.overflow = "";
@@ -57,8 +63,13 @@ function initNavigation() {
   closeDrawerBtn?.addEventListener("click", closeDrawer);
   drawerOverlay?.addEventListener("click", closeDrawer);
 
-  drawerLinks.forEach(link => {
+  drawerLinks.forEach((link) => {
     link.addEventListener("click", closeDrawer);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !mobileDrawer.inert && !document.querySelector(".modal-overlay.active"))
+      closeDrawer();
   });
 
   // ScrollSpy
@@ -67,13 +78,13 @@ function initNavigation() {
   function updateScrollSpy() {
     const scrollY = window.pageYOffset;
 
-    sections.forEach(current => {
+    sections.forEach((current) => {
       const sectionHeight = current.offsetHeight;
       const sectionTop = current.offsetTop - 120;
       const sectionId = current.getAttribute("id");
 
       if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-        navLinks.forEach(link => {
+        navLinks.forEach((link) => {
           if (link.getAttribute("href") === `#${sectionId}`) {
             link.classList.add("active");
           } else {
@@ -94,14 +105,18 @@ function initPortrait() {
   const closeButton = document.getElementById("closePortraitBtn");
   if (!modal) return;
 
-  function openPortrait() {
+  let opener;
+  function openPortrait(event) {
+    opener = event.currentTarget;
     modal.classList.add("active");
+    closeButton.focus();
     document.body.style.overflow = "hidden";
   }
 
   function closePortrait() {
     modal.classList.remove("active");
-    document.body.style.overflow = "";
+    opener?.focus();
+    document.body.style.overflow = document.querySelector(".mobile-drawer.open") ? "hidden" : "";
   }
 
   openButtons.forEach((button) => button.addEventListener("click", openPortrait));
@@ -114,81 +129,44 @@ function initPortrait() {
   });
 }
 
-const REVEAL_SELECTOR = [
-  ".hero-content",
-  ".section-header",
-  ".about-text",
-  ".about-feature-card",
-  ".metric-card",
-  ".timeline-item",
-  ".projects-filter-bar",
-  ".project-card",
-  ".arch-node",
-  ".arch-cross-pill",
-  ".skill-category-card",
-  ".education-card",
-  ".contact-card-item",
-  ".contact-form"
-].join(", ");
-
-function initScrollReveal() {
-  if (document.documentElement.dataset.reveal === "motion") return;
-
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const seen = new WeakSet();
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add("is-visible");
-      observer.unobserve(entry.target);
-    });
-  }, {
-    threshold: 0.16,
-    rootMargin: "0px 0px -8% 0px"
-  });
-
-  function arm(element) {
-    if (!(element instanceof Element) || seen.has(element) || !element.matches(REVEAL_SELECTOR)) return;
-    seen.add(element);
-
-    const siblings = element.parentElement
-      ? [...element.parentElement.children].filter((child) => child.matches(REVEAL_SELECTOR))
-      : [];
-    const index = Math.max(0, siblings.indexOf(element));
-    element.style.setProperty("--reveal-delay", `${Math.min(index, 8) * 80}ms`);
-    element.classList.add("reveal");
-
-    if (reduceMotion) {
-      element.classList.add("is-visible");
-      return;
-    }
-
-    observer.observe(element);
-  }
-
-  function scan(root) {
-    if (!(root instanceof Element || root instanceof Document)) return;
-    if (root instanceof Element) arm(root);
-    root.querySelectorAll(REVEAL_SELECTOR).forEach(arm);
-  }
-
-  scan(document);
-
-  const mutationObserver = new MutationObserver((mutations) => {
-    mutations.forEach((mutation) => {
-      mutation.addedNodes.forEach((node) => {
-        if (node instanceof Element) scan(node);
+function initMeetupExample() {
+  const buttons = document.querySelectorAll(".choices button");
+  const rows = document.querySelectorAll(".distances div");
+  const summary = document.querySelector(".distances p");
+  const examples = [
+    { km: [1, 2, 8], note: summary.textContent },
+    { km: [4, 4, 5], note: "13 km in total. Two extra kilometres for the group cut Nour’s trip by three." },
+  ];
+  buttons.forEach((button, index) => {
+    button.addEventListener("click", () => {
+      buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+      const { km, note } = examples[index];
+      rows.forEach((row, i) => {
+        row.querySelector("i").style.setProperty("--length", (km[i] / 8) * 100 + "%");
+        row.querySelector("b").textContent = km[i] + " km";
       });
+      summary.textContent = note;
     });
   });
-
-  mutationObserver.observe(document.body, { childList: true, subtree: true });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   initTheme();
   initNavigation();
   initPortrait();
-  initScrollReveal();
+  initMeetupExample();
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Tab") return;
+  const panel =
+    document.querySelector(".modal-overlay.active") || document.querySelector(".mobile-drawer.open");
+  if (!panel) return;
+  const items = panel.querySelectorAll("button, a[href], video[controls]");
+  const first = items[0];
+  const last = items[items.length - 1];
+  if (document.activeElement === (event.shiftKey ? first : last)) {
+    event.preventDefault();
+    (event.shiftKey ? last : first).focus();
+  }
 });
