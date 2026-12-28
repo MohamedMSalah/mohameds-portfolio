@@ -428,6 +428,13 @@ details p:last-child {
 .course-list {
   margin-top: var(--space-6);
 }
+.course-list .btn {
+  display: flex;
+  width: fit-content;
+  min-height: 44px;
+  margin-top: var(--space-3);
+  color: var(--primary);
+}
 .course-list li {
   display: grid;
   grid-template-columns: 2fr 3fr;
